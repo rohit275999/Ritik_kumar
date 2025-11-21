@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Student Profile — Created by Rohit Kumar</title>
+  <style>
+    :root{
+      --bg:#0b63d6; /* blue background */
+      --card:#ffffffdd;
+      --accent:#ff3b30; /* red */
+      --muted:#65758a;
+      --glass: rgba(255,255,255,0.06);
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;min-height:100vh;background:linear-gradient(180deg,var(--bg),#072e66);font-family:Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;color:#0f1724;
+      display:flex;align-items:center;justify-content:center;padding:28px;
+    }
+    .app{
+      width:100%;max-width:1100px;background:linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));border-radius:16px;padding:20px;display:grid;grid-template-columns:380px 1fr;gap:20px;box-shadow:0 10px 40px rgba(2,6,23,0.45);
+    }
+    .profile-card{
+      padding:22px;background:linear-gradient(180deg, rgba(255,255,255,0.95), rgba(255,255,255,0.92));border-radius:12px;display:flex;flex-direction:column;gap:12px;align-items:stretch;
+    }
+    h1{margin:0;font-size:20px}
+    label{font-size:13px;color:var(--muted);margin-bottom:6px}
+    .field{display:flex;flex-direction:column}
+    input[type=text], input[type=email], input[type=url], input[type=tel], input[type=file]{padding:10px;border-radius:8px;border:1px solid #dbe7ff;background:transparent}
+    .row{display:flex;gap:8px}
+    .small{flex:1}
+    .photo-wrap{display:flex;gap:12px;align-items:center}
+    .avatar{width:88px;height:88px;border-radius:12px;background:linear-gradient(135deg,#e6eefc,#cfe5ff);display:flex;align-items:center;justify-content:center;overflow:hidden;border:2px solid rgba(255,255,255,0.6)}
+    .avatar img{width:100%;height:100%;object-fit:cover}
+    .btn{padding:10px 12px;border-radius:10px;border:none;background:#073baf;color:white;cursor:pointer}
+    .btn.ghost{background:transparent;border:1px solid rgba(10,10,10,0.06);color:#fff}
+    .links{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+    .link-btn{display:inline-flex;align-items:center;gap:8px;padding:8px 10px;border-radius:10px;background:rgba(255,255,255,0.95);border:1px solid rgba(7,59,175,0.08);cursor:pointer}
+    .link-btn svg{width:18px;height:18px}
+
+    /* Right column - AI search / preview */
+    .ai-pane{padding:22px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));backdrop-filter: blur(6px);min-height:420px}
+    .ai-search{display:flex;gap:8px}
+    .search-input{flex:1;padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,0.08);background:transparent;color:white;font-size:15px}
+    .ai-result{margin-top:18px;padding:14px;border-radius:10px;background:linear-gradient(180deg,#ffffff11,#00000005);min-height:100px;color:#fff}
+    .explain-btn{margin-top:8px;padding:8px;border-radius:10px;border:none;background:var(--accent);color:white;cursor:pointer}
+    .footer{margin-top:18px;text-align:center;color:#e6f0ff;font-weight:600}
+
+    /* circle control */
+    .circle-control{width:54px;height:54px;border-radius:50%;background:var(--card);display:flex;align-items:center;justify-content:center;border:6px solid rgba(255,255,255,0.12);cursor:pointer;transition:all .18s ease}
+    .circle-control.active{background:var(--accent);border-color:rgba(255,255,255,0.28)}
+
+    /* advanced look */
+    .muted{color:var(--muted);}
+    .hint{font-size:12px;color:#9fb0da}
+
+    @media (max-width:900px){
+      .app{grid-template-columns:1fr;}
+    }
+  </style>
+</head>
+<body>
+  <div class="app" id="app">
+    <div class="profile-card">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <h1>Student Profile</h1>
+        <div title="Toggle Accent" id="circle" class="circle-control" aria-pressed="false">
+          <!-- small sparkle icon -->
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2l1.9 4.25L18.5 8l-4.6 1.75L12 14l-1.9-4.25L5.5 8l4.6-1.75L12 2z" fill="#0b63d6"/></svg>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Full Name</label>
+        <input id="name" type="text" placeholder="Enter full name" />
+      </div>
+
+      <div class="row">
+        <div class="field small">
+          <label>Roll Number</label>
+          <input id="roll" type="text" placeholder="Enter roll number" />
+        </div>
+        <div class="field small">
+          <label>Registration (8 digits)</label>
+          <input id="reg" inputmode="numeric" maxlength="8" type="text" pattern="\d{8}" placeholder="XXXXXXXX" />
+        </div>
+      </div>
+
+      <div class="photo-wrap">
+        <div class="avatar" id="avatar">
+          <svg width="46" height="46" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4z" fill="#0b63d6"/><path d="M6 20c0-3.31 2.69-6 6-6s6 2.69 6 6v1H6v-1z" fill="#073baf"/></svg>
+        </div>
+        <div style="flex:1">
+          <label>Add Photo</label>
+          <input id="photo" type="file" accept="image/*" />
+          <div class="hint">Preview will appear in the avatar box.</div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Email</label>
+        <input id="email" type="email" placeholder="you@example.com" />
+      </div>
+
+      <div class="field">
+        <label>Social & Accounts (enter username or full link)</label>
+        <input id="instagram" type="text" placeholder="instagram username or https://instagram.com/username" />
+        <input id="whatsapp" type="text" placeholder="Whatsapp number in international format, e.g. 919876543210" style="margin-top:8px" />
+        <input id="github" type="text" placeholder="github username or https://github.com/username" style="margin-top:8px" />
+        <input id="linkedin" type="text" placeholder="linkedin handle or https://www.linkedin.com/in/handle" style="margin-top:8px" />
+      </div>
+
+      <div style="display:flex;gap:8px;align-items:center;margin-top:6px">
+        <button id="openOne" class="link-btn">Open Account</button>
+        <button id="openAll" class="link-btn">Open All</button>
+        <button id="saveLocal" class="btn" style="margin-left:auto">Save Locally</button>
+      </div>
+
+      <div class="hint" style="margin-top:6px">When account links are provided, "Open" will try to open the app/website. For WhatsApp use international number (without +).</div>
+
+      <div style="margin-top:8px;display:flex;gap:8px;align-items:center">
+        <label style="margin:0">Preview Card:</label>
+        <div style="flex:1;background:linear-gradient(90deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));border-radius:8px;padding:10px;color:#fff">
+          <div id="previewName">Your Name</div>
+          <div id="previewReg" class="muted">Reg: --------</div>
+        </div>
+      </div>
+
+    </div><!-- profile-card -->
+
+    <div class="ai-pane">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <div>
+          <div class="muted">AI Search</div>
+          <div class="hint">Ask anything — requires an OpenAI API key (paste below) to get live answers. Or toggle local demo.</div>
+        </div>
+        <div style="text-align:right">
+          <div class="muted">Mode</div>
+          <select id="mode" style="padding:6px;border-radius:8px">
+            <option value="live">Live (OpenAI)</option>
+            <option value="demo">Demo (no key)</option>
+          </select>
+        </div>
+      </div>
+
+      <div style="margin-top:12px;display:flex;gap:8px;align-items:center">
+        <input id="aiKey" placeholder="Paste OpenAI API key here (sk-...)" class="search-input" />
+        <button id="clearKey" class="btn btn-ghost" style="background:#0b63d6;">Store</button>
+      </div>
+
+      <form id="aiForm" style="margin-top:12px;display:flex;gap:8px">
+        <input id="q" class="search-input" placeholder="Ask the AI anything..." autocomplete="off" />
+        <button class="btn" type="submit">Ask</button>
+      </form>
+
+      <div id="result" class="ai-result">Results will appear here.</div>
+      <button id="explain" class="explain-btn" style="display:none">Explain in detail</button>
+
+      <div class="footer">Created by <strong>Rohit Kumar</strong></div>
+    </div><!-- ai-pane -->
+  </div>
+
+  <script>
+    // Circle control toggles accent color
+    const circle = document.getElementById('circle');
+    circle.addEventListener('click', ()=>{
+      const active = circle.classList.toggle('active');
+      circle.setAttribute('aria-pressed', String(active));
+      if(active){
+        document.documentElement.style.setProperty('--accent', '#ff3b30');
+      } else {
+        document.documentElement.style.setProperty('--accent', '#0b63d6');
+      }
+    });
+
+    // Photo preview
+    const photo = document.getElementById('photo');
+    const avatar = document.getElementById('avatar');
+    photo.addEventListener('change', (e)=>{
+      const f = e.target.files && e.target.files[0];
+      if(!f) return;
+      const url = URL.createObjectURL(f);
+      avatar.innerHTML = '';
+      const img = document.createElement('img'); img.src = url; avatar.appendChild(img);
+    });
+
+    // Update preview fields
+    const name = document.getElementById('name');
+    const reg = document.getElementById('reg');
+    const previewName = document.getElementById('previewName');
+    const previewReg = document.getElementById('previewReg');
+    [name, reg].forEach(el=>el.addEventListener('input', ()=>{
+      previewName.textContent = name.value || 'Your Name';
+      previewReg.textContent = reg.value ? ('Reg: '+reg.value) : 'Reg: --------';
+    }));
+
+    // Open individual or all accounts
+    function toUrlOrUsername(val, site){
+      if(!val) return null;
+      val = val.trim();
+      if(val.startsWith('http') || val.startsWith('mailto:') || val.startsWith('wa.me') || val.startsWith('tel:')) return val;
+      // build probable urls for known sites
+      if(site==='instagram'){
+        if(/^\+?\d+$/.test(val)) return 'https://instagram.com/'+val; // unlikely numeric
+        return val.includes('instagram.com')?val:'https://instagram.com/'+val.replace(/^@/,'');
+      }
+      if(site==='github') return val.includes('github.com')?val:'https://github.com/'+val.replace(/^@/,'');
+      if(site==='linkedin') return val.includes('linkedin.com')?val:'https://www.linkedin.com/in/'+val.replace(/^@/,'');
+      if(site==='whatsapp'){
+        // if number given
+        const n = val.replace(/[^0-9]/g,'');
+        return n?('https://wa.me/'+n):null;
+      }
+      if(site==='email') return val.includes('@')?('mailto:'+val):null;
+      return val;
+    }
+
+    document.getElementById('openOne').addEventListener('click', ()=>{
+      const fields = ['instagram','whatsapp','github','linkedin','email'];
+      for(const f of fields){
+        const node = document.getElementById(f);
+        const url = toUrlOrUsername(node.value, f==='email'? 'email' : f);
+        if(url){ window.open(url,'_blank'); return; }
+      }
+      alert('No account info found. Enter at least one Instagram/GitHub/WhatsApp/LinkedIn or Email');
+    });
+
+    document.getElementById('openAll').addEventListener('click', ()=>{
+      const map = {instagram:'instagram',whatsapp:'whatsapp',github:'github',linkedin:'linkedin',email:'email'};
+      for(const id in map){
+        const v = document.getElementById(id).value;
+        const url = toUrlOrUsername(v, map[id]);
+        if(url) window.open(url,'_blank');
+      }
+    });
+
+    // Save locally as JSON
+    document.getElementById('saveLocal').addEventListener('click', ()=>{
+      const data = {
+        name: name.value,
+        roll: document.getElementById('roll').value,
+        reg: reg.value,
+        email: document.getElementById('email').value,
+        instagram: document.getElementById('instagram').value,
+        whatsapp: document.getElementById('whatsapp').value,
+        github: document.getElementById('github').value,
+        linkedin: document.getElementById('linkedin').value
+      };
+      const blob = new Blob([JSON.stringify(data, null, 2)], {type:'application/json'});
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'student_profile.json'; a.click();
+    });
+
+    // AI Search — simple integration with OpenAI's chat completions
+    const form = document.getElementById('aiForm');
+    const result = document.getElementById('result');
+    const explainBtn = document.getElementById('explain');
+    const modeSelect = document.getElementById('mode');
+    const aiKeyInput = document.getElementById('aiKey');
+    const clearKey = document.getElementById('clearKey');
+
+    // store key in memory (sessionStorage)
+    clearKey.addEventListener('click', ()=>{
+      sessionStorage.setItem('OPENAI_KEY', aiKeyInput.value.trim());
+      alert('API key stored to this browser session. Keep it private.');
+    });
+
+    async function askAI(prompt, explain=false){
+      result.textContent = 'Thinking...';
+      explainBtn.style.display = 'none';
+      const mode = modeSelect.value;
+      if(mode==='demo'){
+        // a simple offline demo answer
+        await new Promise(r=>setTimeout(r,600));
+        result.innerHTML = '<strong>Demo Answer:</strong><br/>This is a demo response. Try switching to Live mode and paste your OpenAI API key to get real answers.';
+        explainBtn.style.display = 'inline-block';
+        return;
+      }
+
+      const key = sessionStorage.getItem('OPENAI_KEY') || aiKeyInput.value.trim();
+      if(!key){ result.innerHTML = '<span style="color:orange">No API key detected. Paste your OpenAI key above and click Store or put it directly in the field.</span>'; return; }
+
+      try{
+        const payload = {
+          model: 'gpt-4o-mini',
+          messages:[{role:'user',content: prompt + (explain? '\n\nPlease explain in detail.':'')}],
+          temperature:0.2
+        };
+        const resp = await fetch('https://api.openai.com/v1/chat/completions',{
+          method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+key},body:JSON.stringify(payload)
+        });
+        if(!resp.ok){
+          const text = await resp.text();
+          result.innerHTML = '<span style="color:salmon">API error: '+resp.status+' - '+text+'</span>';
+          return;
+        }
+        const data = await resp.json();
+        const msg = data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content;
+        result.innerHTML = msg || 'No answer returned.';
+        explainBtn.style.display = 'inline-block';
+      }catch(err){
+        result.innerHTML = '<span style="color:salmon">Fetch error: '+err.message+'</span>';
+      }
+    }
+
+    form.addEventListener('submit', async (e)=>{
+      e.preventDefault();
+      const q = document.getElementById('q').value.trim();
+      if(!q) return; await askAI(q,false);
+    });
+
+    explainBtn.addEventListener('click', async ()=>{
+      const qtxt = document.getElementById('q').value.trim();
+      if(!qtxt) return; await askAI(qtxt,true);
+    });
+
+    // validate reg number before allowing save or submit
+    // small helper: when registration length not 8, show hint
+    reg.addEventListener('input', ()=>{
+      if(reg.value && !/^\d{0,8}$/.test(reg.value)) reg.value = reg.value.replace(/[^0-9]/g,'').slice(0,8);
+      if(reg.value.length===8) reg.style.borderColor = 'limegreen'; else reg.style.borderColor = '';
+    });
+
+    // graceful fallback: if user wants to host locally: provide quick instructions
+    console.log('Student profile page loaded.');
+  </script>
+</body>
+</html>
